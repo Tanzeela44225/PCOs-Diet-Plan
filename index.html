@@ -1,0 +1,954 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Amna's Health Plan — PCOS & Thyroid Care</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --sage: #7A9E7E;
+    --sage-light: #EEF4EF;
+    --sage-dark: #3D5C40;
+    --rose: #C97A7A;
+    --rose-light: #FAEAEA;
+    --gold: #C9A96E;
+    --gold-light: #FBF4E8;
+    --cream: #FAF8F4;
+    --charcoal: #2D2D2D;
+    --muted: #6B6B6B;
+    --border: #E8E2D9;
+    --white: #FFFFFF;
+    --red-bg: #FDEAEA;
+    --red-text: #8B2020;
+    --green-bg: #EAF4EB;
+    --green-text: #1E5C23;
+    --amber-bg: #FDF5E6;
+    --amber-text: #7A4F00;
+    --info-bg: #E8F0FB;
+    --info-text: #1A3D7A;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--cream);
+    color: var(--charcoal);
+    min-height: 100vh;
+    line-height: 1.7;
+  }
+
+  /* HERO */
+  .hero {
+    background: var(--sage-dark);
+    color: var(--white);
+    padding: 3rem 2rem 2.5rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 220px; height: 220px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.05);
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -40px; left: -40px;
+    width: 160px; height: 160px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.04);
+  }
+  .hero-eyebrow {
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.6);
+    margin-bottom: 0.75rem;
+  }
+  .hero h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(2rem, 6vw, 3rem);
+    font-weight: 400;
+    line-height: 1.2;
+    margin-bottom: 0.75rem;
+  }
+  .hero h1 em {
+    font-style: italic;
+    color: #B8D4BA;
+  }
+  .hero-sub {
+    font-size: 14px;
+    color: rgba(255,255,255,0.65);
+    max-width: 480px;
+    margin: 0 auto 1.5rem;
+  }
+  .condition-pills {
+    display: flex; gap: 8px; justify-content: center; flex-wrap: wrap;
+  }
+  .pill {
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 20px;
+    padding: 4px 14px;
+    font-size: 12px;
+    color: rgba(255,255,255,0.85);
+  }
+
+  /* NAV TABS */
+  .tab-nav {
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    scrollbar-width: none;
+  }
+  .tab-nav::-webkit-scrollbar { display: none; }
+  .tab-btn {
+    flex: 0 0 auto;
+    padding: 1rem 1.5rem;
+    background: none;
+    border: none;
+    border-bottom: 3px solid transparent;
+    font-size: 14px;
+    font-family: 'Inter', sans-serif;
+    font-weight: 500;
+    color: var(--muted);
+    cursor: pointer;
+    white-space: nowrap;
+    transition: color 0.2s, border-color 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .tab-btn.active {
+    color: var(--sage-dark);
+    border-bottom-color: var(--sage);
+  }
+  .tab-btn svg { width: 16px; height: 16px; }
+
+  /* MAIN CONTENT */
+  .content {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 2rem 1.25rem 4rem;
+  }
+
+  .section { display: none; }
+  .section.active { display: block; }
+
+  /* SECTION HEADING */
+  .section-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.6rem;
+    font-weight: 400;
+    color: var(--sage-dark);
+    margin-bottom: 0.25rem;
+  }
+  .section-desc {
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 1.75rem;
+  }
+
+  /* DAY SELECTOR */
+  .day-selector {
+    display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 1.5rem;
+  }
+  .day-btn {
+    padding: 6px 14px;
+    border-radius: 20px;
+    border: 1px solid var(--border);
+    background: var(--white);
+    font-size: 13px;
+    font-family: 'Inter', sans-serif;
+    font-weight: 500;
+    color: var(--muted);
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .day-btn.active {
+    background: var(--sage);
+    border-color: var(--sage);
+    color: var(--white);
+  }
+
+  /* MEAL CARD */
+  .meal-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    margin-bottom: 1.25rem;
+  }
+  .meal-card-header {
+    background: var(--sage-light);
+    padding: 0.75rem 1.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .meal-card-header h3 {
+    font-size: 13px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--sage-dark);
+  }
+  .meal-time {
+    font-size: 11px;
+    color: var(--sage);
+    font-weight: 500;
+  }
+  .meal-body {
+    padding: 1rem 1.25rem;
+  }
+  .meal-text {
+    font-size: 15px;
+    color: var(--charcoal);
+    line-height: 1.6;
+  }
+  .meal-note {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 6px;
+    font-style: italic;
+  }
+  .meal-tags {
+    display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px;
+  }
+  .meal-tag {
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 10px;
+    background: var(--gold-light);
+    color: var(--amber-text);
+    font-weight: 500;
+  }
+  .meal-tag.green {
+    background: var(--green-bg);
+    color: var(--green-text);
+  }
+
+  /* MEALS GRID */
+  .meals-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+  @media (max-width: 600px) {
+    .meals-grid { grid-template-columns: 1fr; }
+  }
+
+  /* INFO BOX */
+  .info-box {
+    background: var(--info-bg);
+    border-left: 3px solid #4A7CC9;
+    border-radius: 0 10px 10px 0;
+    padding: 1rem 1.25rem;
+    margin: 1.5rem 0;
+    font-size: 14px;
+    color: var(--info-text);
+    line-height: 1.6;
+  }
+  .warning-box {
+    background: var(--amber-bg);
+    border-left: 3px solid var(--gold);
+    border-radius: 0 10px 10px 0;
+    padding: 1rem 1.25rem;
+    margin: 1.5rem 0;
+    font-size: 14px;
+    color: var(--amber-text);
+    line-height: 1.6;
+  }
+
+  /* RULE CARDS GRID */
+  .rule-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+  }
+  .rule-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 1.25rem;
+  }
+  .rule-icon {
+    width: 36px; height: 36px;
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 10px;
+    font-size: 18px;
+  }
+  .rule-icon.sage { background: var(--sage-light); }
+  .rule-icon.rose { background: var(--rose-light); }
+  .rule-icon.gold { background: var(--gold-light); }
+  .rule-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--charcoal);
+    margin-bottom: 4px;
+  }
+  .rule-desc {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.55;
+  }
+
+  /* AVOID / INCLUDE GRID */
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+  }
+  @media (max-width: 520px) { .two-col { grid-template-columns: 1fr; } }
+  .list-card {
+    border-radius: 14px;
+    padding: 1.25rem;
+  }
+  .list-card.red { background: var(--red-bg); }
+  .list-card.green { background: var(--green-bg); }
+  .list-card-title {
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .list-card.red .list-card-title { color: var(--red-text); }
+  .list-card.green .list-card-title { color: var(--green-text); }
+  .list-card ul {
+    list-style: none;
+    font-size: 13px;
+    line-height: 1.9;
+  }
+  .list-card.red ul { color: var(--red-text); }
+  .list-card.green ul { color: var(--green-text); }
+  .list-card ul li::before {
+    margin-right: 6px;
+    font-size: 10px;
+  }
+  .list-card.red ul li::before { content: '✕'; }
+  .list-card.green ul li::before { content: '✓'; }
+
+  /* EXERCISE */
+  .ex-day-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    margin-bottom: 1rem;
+    overflow: hidden;
+  }
+  .ex-day-header {
+    padding: 0.9rem 1.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--border);
+  }
+  .ex-day-title {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--charcoal);
+  }
+  .ex-day-sub {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+  .ex-badge {
+    font-size: 11px;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+  .ex-badge.green { background: var(--green-bg); color: var(--green-text); }
+  .ex-badge.amber { background: var(--amber-bg); color: var(--amber-text); }
+  .ex-badge.rose { background: var(--rose-light); color: #7A2020; }
+  .ex-items {
+    padding: 0 1.25rem;
+  }
+  .ex-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 14px;
+    gap: 12px;
+  }
+  .ex-item:last-child { border-bottom: none; }
+  .ex-item-name { color: var(--charcoal); }
+  .ex-item-dur {
+    color: var(--muted);
+    font-size: 12px;
+    white-space: nowrap;
+    text-align: right;
+  }
+
+  /* ACNE SECTION */
+  .acne-hero {
+    background: linear-gradient(135deg, var(--rose-light), var(--gold-light));
+    border-radius: 16px;
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+    border: 1px solid var(--border);
+  }
+  .acne-hero p {
+    font-size: 14px;
+    color: var(--charcoal);
+    line-height: 1.7;
+  }
+
+  /* PROGRESS TRACKER */
+  .tracker-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+  }
+  .tracker-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 1.25rem;
+    text-align: center;
+    cursor: pointer;
+    transition: border-color 0.2s;
+  }
+  .tracker-card.checked {
+    border-color: var(--sage);
+    background: var(--sage-light);
+  }
+  .tracker-card-icon { font-size: 24px; margin-bottom: 6px; }
+  .tracker-card-label { font-size: 12px; color: var(--muted); }
+  .tracker-card.checked .tracker-card-label { color: var(--sage-dark); font-weight: 500; }
+  .check-indicator {
+    width: 20px; height: 20px;
+    border-radius: 50%;
+    border: 2px solid var(--border);
+    margin: 8px auto 0;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px;
+    color: transparent;
+    transition: all 0.2s;
+  }
+  .tracker-card.checked .check-indicator {
+    background: var(--sage);
+    border-color: var(--sage);
+    color: white;
+  }
+
+  /* FOOTER */
+  footer {
+    text-align: center;
+    padding: 2rem;
+    font-size: 12px;
+    color: var(--muted);
+    border-top: 1px solid var(--border);
+    background: var(--white);
+  }
+  footer strong { color: var(--sage-dark); }
+
+  /* SCROLLBAR */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+
+  /* RESPONSIVE */
+  @media (max-width: 480px) {
+    .hero { padding: 2rem 1.25rem 2rem; }
+    .tab-btn { padding: 0.85rem 1rem; font-size: 13px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <p class="hero-eyebrow">Personal health plan · Prepared with care</p>
+  <h1>Amna's <em>Wellness</em> Plan</h1>
+  <p class="hero-sub">A complete guide for diet, exercise, and skin — tailored to your conditions and Pakistani lifestyle.</p>
+  <div class="condition-pills">
+    <span class="pill">PCOS</span>
+    <span class="pill">High TSH (Thyroid)</span>
+    <span class="pill">Ovarian Cyst</span>
+    <span class="pill">Hormonal Acne</span>
+  </div>
+</div>
+
+<nav class="tab-nav" role="tablist">
+  <button class="tab-btn active" onclick="showTab('diet', this)" role="tab">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l19-9-9 19-2-8-8-2z"/></svg>
+    Weekly Diet
+  </button>
+  <button class="tab-btn" onclick="showTab('rules', this)" role="tab">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>
+    Food Rules
+  </button>
+  <button class="tab-btn" onclick="showTab('exercise', this)" role="tab">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+    Exercise
+  </button>
+  <button class="tab-btn" onclick="showTab('acne', this)" role="tab">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+    Skin & Acne
+  </button>
+  <button class="tab-btn" onclick="showTab('tracker', this)" role="tab">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+    Daily Tracker
+  </button>
+</nav>
+
+<main class="content">
+
+  <!-- DIET SECTION -->
+  <div id="diet" class="section active">
+    <h2 class="section-title">7-day meal plan</h2>
+    <p class="section-desc">All meals use Pakistani ingredients. Low glycemic, anti-inflammatory, thyroid-friendly. Tap a day to view.</p>
+
+    <div class="day-selector" id="daySelector"></div>
+    <div id="mealDisplay"></div>
+  </div>
+
+  <!-- FOOD RULES SECTION -->
+  <div id="rules" class="section">
+    <h2 class="section-title">Food rules</h2>
+    <p class="section-desc">For PCOS + thyroid + acne — follow these every single day.</p>
+
+    <div class="two-col">
+      <div class="list-card red">
+        <div class="list-card-title">Avoid completely</div>
+        <ul>
+          <li>White rice (chawal) daily</li>
+          <li>Maida roti, naan, paratha</li>
+          <li>All mithai & sweets</li>
+          <li>Packaged juices & soft drinks</li>
+          <li>Fried snacks (samosa, chips)</li>
+          <li>Meetha dahi & flavored yogurt</li>
+          <li>Chai with lots of cheeni</li>
+          <li>Soya products (bad for thyroid)</li>
+          <li>Processed meats</li>
+          <li>Full-fat cream & makhan daily</li>
+        </ul>
+      </div>
+      <div class="list-card green">
+        <div class="list-card-title">Actively include</div>
+        <ul>
+          <li>Brown roti & brown rice</li>
+          <li>Plain low-fat dahi daily</li>
+          <li>Palak, methi, karela</li>
+          <li>All daals (lentils)</li>
+          <li>Machi (fish — rahu/salmon)</li>
+          <li>Akhrot, badam, kaddu beej</li>
+          <li>Pudina (spearmint) chai</li>
+          <li>Haldi, adrak, zeera</li>
+          <li>Methi dana (soaked overnight)</li>
+          <li>Amrood & citrus fruits</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="rule-grid">
+      <div class="rule-card">
+        <div class="rule-icon sage">💧</div>
+        <div class="rule-title">Water — 2.5 to 3 litres daily</div>
+        <div class="rule-desc">Start with 2 glasses warm water + lemon every morning before anything else.</div>
+      </div>
+      <div class="rule-card">
+        <div class="rule-icon gold">⏰</div>
+        <div class="rule-title">Meal timing matters</div>
+        <div class="rule-desc">Eat every 3–4 hours. Never skip breakfast. Finish dinner before 8pm ideally.</div>
+      </div>
+      <div class="rule-card">
+        <div class="rule-icon sage">🍳</div>
+        <div class="rule-title">Cooking method</div>
+        <div class="rule-desc">Grill, boil, or steam. Max 1 tsp oil per meal. No deep frying at all.</div>
+      </div>
+      <div class="rule-card">
+        <div class="rule-icon rose">🌿</div>
+        <div class="rule-title">Methi dana morning ritual</div>
+        <div class="rule-desc">Soak 1 tsp fenugreek seeds overnight. Drink the water in morning — helps insulin & PCOS directly.</div>
+      </div>
+      <div class="rule-card">
+        <div class="rule-icon gold">🌙</div>
+        <div class="rule-title">Sleep is medicine</div>
+        <div class="rule-desc">7–8 hours sleep every night. Poor sleep directly worsens PCOS, cortisol, and acne.</div>
+      </div>
+      <div class="rule-card">
+        <div class="rule-icon sage">💊</div>
+        <div class="rule-title">Supplements (ask doctor first)</div>
+        <div class="rule-desc">Vitamin D, Inositol (Myo-inositol), Zinc, Omega-3 — discuss before starting any.</div>
+      </div>
+    </div>
+
+    <div class="warning-box">
+      <strong>Thyroid note:</strong> Since Amna's TSH is high (9.15), she should avoid large quantities of raw goitrogens. Cooking neutralizes this effect. Also strictly avoid soya milk, soya flour, and soya-based products — they block thyroid hormone absorption.
+    </div>
+
+    <div class="info-box">
+      <strong>Pudina (spearmint) chai tip:</strong> 2 cups of spearmint tea daily has clinical evidence for reducing androgens in PCOS. It directly helps reduce acne and excess hair too. Make it fresh — bring water to boil, add a handful of fresh pudina or 1 tsp dried, steep 5 minutes, no sugar.
+    </div>
+  </div>
+
+  <!-- EXERCISE SECTION -->
+  <div id="exercise" class="section">
+    <h2 class="section-title">Weekly exercise routine</h2>
+    <p class="section-desc">Beginner-friendly, home-based. No gym equipment needed. Build up gradually over 4–6 weeks.</p>
+
+    <div class="info-box">
+      <strong>Important:</strong> Avoid very intense HIIT or heavy gym workouts initially — they spike cortisol and worsen PCOS. Moderate, consistent movement is the goal. Best time is morning (fasted) or early evening.
+    </div>
+
+    <div id="exerciseList"></div>
+
+    <div class="warning-box">
+      After 4–6 weeks once stamina builds, you can gradually increase intensity. Listen to your body — if a period is painful, reduce intensity for those days and focus on gentle yoga/walking only.
+    </div>
+  </div>
+
+  <!-- ACNE SECTION -->
+  <div id="acne" class="section">
+    <h2 class="section-title">Skin & acne care</h2>
+    <p class="section-desc">Amna's acne is hormonal — caused by elevated androgens from PCOS. Diet + lifestyle is the root fix.</p>
+
+    <div class="acne-hero">
+      <p>Hormonal acne from PCOS appears mostly on the jawline, chin, and cheeks. It is triggered by high androgens (male hormones). The good news — as PCOS and thyroid improve with treatment and diet, acne naturally reduces too. These steps will speed that process.</p>
+    </div>
+
+    <div class="rule-grid">
+      <div class="rule-card">
+        <div class="rule-icon rose">🌿</div>
+        <div class="rule-title">Spearmint chai — 2 cups daily</div>
+        <div class="rule-desc">Clinically proven to reduce androgens. This single habit has the most impact on PCOS acne.</div>
+      </div>
+      <div class="rule-card">
+        <div class="rule-icon sage">🐟</div>
+        <div class="rule-title">Omega-3 foods</div>
+        <div class="rule-desc">Rahu/salmon twice a week. Chia seeds + akhrot daily. Reduces skin inflammation significantly.</div>
+      </div>
+      <div class="rule-card">
+        <div class="rule-icon gold">🍊</div>
+        <div class="rule-title">Vitamin C every day</div>
+        <div class="rule-desc">Amrood, nimbu, santara — one citrus fruit daily. Speeds skin healing and collagen production.</div>
+      </div>
+      <div class="rule-card">
+        <div class="rule-icon rose">🥛</div>
+        <div class="rule-title">Reduce full-fat dairy</div>
+        <div class="rule-desc">Full cream milk, cream, makhan worsen acne. Switch to low-fat dahi and skimmed milk only.</div>
+      </div>
+      <div class="rule-card">
+        <div class="rule-icon rose">🚫</div>
+        <div class="rule-title">Cut sugar completely</div>
+        <div class="rule-desc">Sugar → insulin spike → androgen spike → more acne. This is the single biggest dietary trigger.</div>
+      </div>
+      <div class="rule-card">
+        <div class="rule-icon sage">🌰</div>
+        <div class="rule-title">Zinc-rich foods</div>
+        <div class="rule-desc">Kaddu ke beej, badam, chana — zinc reduces acne-causing bacteria naturally from inside.</div>
+      </div>
+    </div>
+
+    <div class="two-col">
+      <div class="list-card green">
+        <div class="list-card-title">Daily skincare (simple)</div>
+        <ul>
+          <li>Gentle face wash twice daily</li>
+          <li>Non-comedogenic moisturiser</li>
+          <li>SPF 30+ sunscreen (morning)</li>
+          <li>Never sleep with makeup on</li>
+          <li>Change pillowcase twice a week</li>
+          <li>Don't touch or pick at skin</li>
+        </ul>
+      </div>
+      <div class="list-card red">
+        <div class="list-card-title">Avoid on skin</div>
+        <ul>
+          <li>Harsh scrubs or exfoliation</li>
+          <li>Heavy oily creams or oils</li>
+          <li>Toothpaste on pimples</li>
+          <li>Popping or squeezing acne</li>
+          <li>Too many products at once</li>
+          <li>Homemade remedies with lemon</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="warning-box">
+      <strong>Please see a dermatologist:</strong> Hormonal acne at Amna's level often needs prescription-strength topical or oral treatment alongside diet. A dermatologist visit alongside the gynaecologist appointment is strongly recommended.
+    </div>
+  </div>
+
+  <!-- DAILY TRACKER -->
+  <div id="tracker" class="section">
+    <h2 class="section-title">Daily checklist</h2>
+    <p class="section-desc">Tap each card to check off your daily habits. Resets each day.</p>
+
+    <div id="trackerDate" style="font-size:13px; color: var(--muted); margin-bottom:1rem;"></div>
+
+    <div class="tracker-grid" id="trackerGrid"></div>
+
+    <div id="trackerMessage" style="text-align:center; font-size:14px; color:var(--sage-dark); font-weight:500; margin-top:0.5rem; min-height:24px;"></div>
+
+    <div class="info-box" style="margin-top:1.5rem;">
+      <strong>Remember:</strong> Consistency over perfection. Even 6 out of 10 habits daily, sustained for months, will bring real change to PCOS, thyroid, and skin health.
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  Made with care for <strong>Syeda Amna Ali</strong> · Based on report from Chughtai Lab, 28 June 2026 ·
+  Always follow your doctor's advice alongside this plan.
+</footer>
+
+<script>
+  // ── MEAL DATA ──────────────────────────────────────────────────────────────
+  const meals = {
+    Monday: [
+      { label: 'Breakfast', time: '7–8 AM', text: '2 boiled ande + 1 brown bread slice + sabz chai (no sugar)', tags: ['High protein', 'Low GI'] },
+      { label: 'Mid-morning snack', time: '10–11 AM', text: '1 handful akhrot (walnuts) + 1 small seb (apple)', tags: ['Omega-3', 'Fibre'] },
+      { label: 'Lunch', time: '1–2 PM', text: 'Daal mash (no ghee tarka) + 1 small brown roti + salad (kheera, tamatar, pyaz)', tags: ['Low GI', 'High protein'] },
+      { label: 'Evening snack', time: '4–5 PM', text: '1 cup plain dahi (no sugar) with sliced cucumber', tags: ['Probiotic', 'Gut health'] },
+      { label: 'Dinner', time: '7–8 PM', text: 'Grilled machi or chicken + palak sabzi + 1 brown roti', tags: ['Thyroid-friendly', 'Iron-rich'] },
+      { label: 'Before bed', time: '9–10 PM', text: '1 cup warm haldi doodh — tiny drop honey only, no sugar', tags: ['Anti-inflammatory'] },
+    ],
+    Tuesday: [
+      { label: 'Breakfast', time: '7–8 AM', text: 'Dalia (oatmeal with low-fat doodh) + chia seeds + 1 tsp shahed — no sugar', tags: ['High fibre', 'Low GI'] },
+      { label: 'Mid-morning snack', time: '10–11 AM', text: 'Soaked badam (almonds, overnight) + 1 naashipati (pear)', tags: ['Vitamin E', 'Fibre'] },
+      { label: 'Lunch', time: '1–2 PM', text: 'Chicken yakhni soup + 1 brown roti + gajar matar sabzi', tags: ['Anti-inflammatory', 'Protein'] },
+      { label: 'Evening snack', time: '4–5 PM', text: 'Roasted chanay (chick peas) — 1 small bowl', tags: ['Protein', 'Low GI'] },
+      { label: 'Dinner', time: '7–8 PM', text: 'Daal channa with palak + 1 small brown roti + raita (dahi + kheera)', tags: ['Hormone-balancing'] },
+      { label: 'Before bed', time: '9–10 PM', text: 'Spearmint chai (pudina) — 2nd cup of the day', tags: ['Anti-androgen', 'Acne help'] },
+    ],
+    Wednesday: [
+      { label: 'Breakfast', time: '7–8 AM', text: 'Baida roti — 1 egg inside 1 brown roti, non-stick pan (no oil/ghee) + sabz chai', tags: ['Protein', 'No oil'] },
+      { label: 'Mid-morning snack', time: '10–11 AM', text: '1 small kela (banana) + 1 tbsp peanut butter (no added sugar)', tags: ['Potassium', 'Healthy fat'] },
+      { label: 'Lunch', time: '1–2 PM', text: 'Grilled chicken tikka (no naan) + kachumber salad + fresh lemon squeezed over', tags: ['High protein', 'Low carb'] },
+      { label: 'Evening snack', time: '4–5 PM', text: '1 cup dahi + 1 tsp isabgol (psyllium husk) — excellent for gut health', tags: ['Gut health', 'PCOS-friendly'] },
+      { label: 'Dinner', time: '7–8 PM', text: 'Karela gosht (bitter gourd + meat) + 1 brown roti — karela is excellent for insulin resistance', tags: ['Insulin control'] },
+      { label: 'Before bed', time: '9–10 PM', text: 'Warm water with zeera (cumin) and fresh adrak (ginger)', tags: ['Digestion', 'Metabolism'] },
+    ],
+    Thursday: [
+      { label: 'Breakfast', time: '7–8 AM', text: 'Besan cheela (1 small, non-stick, no oil) + 1 cup dahi + sabz chai', tags: ['Low GI', 'Protein'] },
+      { label: 'Mid-morning snack', time: '10–11 AM', text: '1 handful kaddu ke beej (pumpkin seeds) + 1 small orange', tags: ['Zinc', 'Vitamin C'] },
+      { label: 'Lunch', time: '1–2 PM', text: 'Brown rice (½ cup cooked) + daal mash + bhindi (okra) sabzi', tags: ['High fibre', 'Low GI'] },
+      { label: 'Evening snack', time: '4–5 PM', text: 'Chana chaat — boiled kala chana, pyaz, tamatar, lemon, no tamarind chutney', tags: ['Protein', 'No sugar'] },
+      { label: 'Dinner', time: '7–8 PM', text: 'Grilled machi + methi (fenugreek) sabzi + 1 small brown roti', tags: ['Thyroid-friendly', 'Omega-3'] },
+      { label: 'Before bed', time: '9–10 PM', text: 'Pudina + adrak chai (no sugar)', tags: ['Anti-androgen'] },
+    ],
+    Friday: [
+      { label: 'Breakfast', time: '7–8 AM', text: '2 boiled ande + sabzi omelette (palak + shimla mirch, non-stick, no oil) + 1 brown roti', tags: ['Protein', 'Iron'] },
+      { label: 'Mid-morning snack', time: '10–11 AM', text: 'Namkeen lassi — plain dahi blended with water + pinch salt (no meetha lassi)', tags: ['Probiotic'] },
+      { label: 'Lunch', time: '1–2 PM', text: 'Chicken karahi (light oil) + 1 brown roti + salad — Friday treat, once a week is okay', tags: ['Treat meal', 'Mindful eating'], note: 'Enjoy this — one treat meal per week is healthy for hormones and mind.' },
+      { label: 'Evening snack', time: '4–5 PM', text: '1 small pear or fresh amrood (guava)', tags: ['High fibre', 'Vitamin C'] },
+      { label: 'Dinner', time: '7–8 PM', text: 'Moong daal + tinda (round gourd) sabzi + 1 brown roti', tags: ['Light dinner'] },
+      { label: 'Before bed', time: '9–10 PM', text: 'Haldi doodh (low-fat milk, no sugar)', tags: ['Anti-inflammatory'] },
+    ],
+    Saturday: [
+      { label: 'Breakfast', time: '7–8 AM', text: 'Dalia with seeds + 1 cup low-fat doodh — no sugar, add cinnamon (dalchini) if desired', tags: ['High fibre', 'Insulin control'] },
+      { label: 'Mid-morning snack', time: '10–11 AM', text: 'Mixed dry fruits — badam + akhrot + anjeer (dates in moderation, 1–2 only)', tags: ['Nutrients', 'Energy'] },
+      { label: 'Lunch', time: '1–2 PM', text: 'Saag (sarson + palak) + makki ki roti (1 small) + namkeen lassi', tags: ['Traditional', 'Iron-rich'] },
+      { label: 'Evening snack', time: '4–5 PM', text: 'Roasted makhana (fox nuts) — 1 bowl, light and very PCOS-friendly', tags: ['Low GI', 'Protein'] },
+      { label: 'Dinner', time: '7–8 PM', text: 'Grilled chicken + zeera rice (small ½ cup portion) + raita', tags: ['Balanced', 'Satisfying'] },
+      { label: 'Before bed', time: '9–10 PM', text: 'Spearmint pudina chai — 2nd cup', tags: ['Anti-androgen'] },
+    ],
+    Sunday: [
+      { label: 'Breakfast', time: '7–8 AM', text: '1 cup low-fat dahi + 1 tbsp chia seeds + 1 tsp shahed + fresh berries or pomegranate seeds', tags: ['Antioxidants', 'Probiotic'] },
+      { label: 'Mid-morning snack', time: '10–11 AM', text: 'Fresh amrood (guava) — very high fibre, perfect for PCOS and digestion', tags: ['High fibre', 'Vitamin C'] },
+      { label: 'Lunch', time: '1–2 PM', text: 'Mutton yakhni (light, no fried tarka) + brown rice (small portion) + kachumber salad', tags: ['Family lunch', 'Mindful'], note: 'Family day — enjoy your food mindfully, eat slowly.' },
+      { label: 'Evening snack', time: '4–5 PM', text: 'Soaked chia seeds in water with fresh lemon and a pinch of salt', tags: ['Detox', 'Fibre'] },
+      { label: 'Dinner', time: '7–8 PM', text: 'Light khichdi — moong daal + brown rice together + plain dahi on side', tags: ['Easy digestion', 'Light'] },
+      { label: 'Before bed', time: '9–10 PM', text: 'Adrak + haldi warm water — reset for a new week', tags: ['Anti-inflammatory'] },
+    ],
+  };
+
+  // ── EXERCISE DATA ──────────────────────────────────────────────────────────
+  const exercises = [
+    { day: 'Monday', type: 'Cardio walk', badge: 'green', badgeText: '30–40 min', items: [
+      { name: 'Brisk morning walk (subah ki sair)', dur: '30 min' },
+      { name: 'Light stretching after walk', dur: '10 min' },
+      { name: 'Deep breathing / pranayam', dur: '5 min' },
+    ]},
+    { day: 'Tuesday', type: 'Strength — home, no equipment', badge: 'amber', badgeText: '30 min', items: [
+      { name: 'Wall squats', dur: '3 sets × 12 reps' },
+      { name: 'Knee push-ups', dur: '3 sets × 10 reps' },
+      { name: 'Glute bridges', dur: '3 sets × 15 reps' },
+      { name: 'Plank hold', dur: '3 × 20 seconds' },
+    ]},
+    { day: 'Wednesday', type: 'Yoga & gentle stretching', badge: 'green', badgeText: '20–30 min', items: [
+      { name: "Child's pose, cat-cow, butterfly stretch", dur: '15 min' },
+      { name: 'Supta Baddha Konasana (reclining butterfly) — PCOS pose', dur: '10 min' },
+      { name: 'Legs up the wall — improves circulation to ovaries', dur: '5 min' },
+    ]},
+    { day: 'Thursday', type: 'Cardio + core', badge: 'amber', badgeText: '35 min', items: [
+      { name: 'Brisk walk or light cycling', dur: '20 min' },
+      { name: 'Bicycle crunches', dur: '3 × 15 reps' },
+      { name: 'Side plank (each side)', dur: '2 × 15 sec' },
+      { name: 'Mountain climbers (slow)', dur: '2 × 10 reps' },
+    ]},
+    { day: 'Friday', type: 'Active rest', badge: 'green', badgeText: '20 min', items: [
+      { name: 'Light walk after dinner', dur: '15–20 min' },
+      { name: 'Full body stretch before sleep', dur: '10 min' },
+    ]},
+    { day: 'Saturday', type: 'Full body strength', badge: 'amber', badgeText: '35–40 min', items: [
+      { name: 'Bodyweight squats', dur: '3 × 15 reps' },
+      { name: 'Reverse lunges', dur: '3 × 10 per leg' },
+      { name: 'Shoulder taps (plank position)', dur: '3 × 12 reps' },
+      { name: 'Dead bug core exercise', dur: '3 × 10 reps' },
+      { name: 'Cool-down walk', dur: '10 min' },
+    ]},
+    { day: 'Sunday', type: 'Complete rest — recovery day', badge: 'rose', badgeText: 'Rest', items: [
+      { name: 'Full rest — no intense exercise today', dur: '—' },
+      { name: 'Optional light walk if you feel like it', dur: '15 min max' },
+    ]},
+  ];
+
+  // ── TRACKER DATA ───────────────────────────────────────────────────────────
+  const trackerItems = [
+    { icon: '💧', label: 'Drank 2.5L water' },
+    { icon: '🌿', label: 'Had methi dana water' },
+    { icon: '🍵', label: '2 cups pudina chai' },
+    { icon: '🥣', label: 'No skipped breakfast' },
+    { icon: '🚫', label: 'No sugar today' },
+    { icon: '🍽️', label: 'Brown roti not white' },
+    { icon: '🏃', label: 'Exercise done' },
+    { icon: '🌙', label: 'In bed by 10:30pm' },
+    { icon: '🥗', label: 'Ate vegetables' },
+    { icon: '💊', label: 'Took medication' },
+  ];
+
+  // ── BUILD DIET TAB ─────────────────────────────────────────────────────────
+  const days = Object.keys(meals);
+  const daySelector = document.getElementById('daySelector');
+  const mealDisplay = document.getElementById('mealDisplay');
+  let activeDay = days[0];
+
+  days.forEach((day, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'day-btn' + (i === 0 ? ' active' : '');
+    btn.textContent = day;
+    btn.onclick = () => {
+      document.querySelectorAll('.day-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      activeDay = day;
+      renderMeals(day);
+    };
+    daySelector.appendChild(btn);
+  });
+
+  function renderMeals(day) {
+    const data = meals[day];
+    mealDisplay.innerHTML = '';
+    const grid = document.createElement('div');
+    grid.className = 'meals-grid';
+    data.forEach(m => {
+      const card = document.createElement('div');
+      card.className = 'meal-card';
+      card.innerHTML = `
+        <div class="meal-card-header">
+          <h3>${m.label}</h3>
+          <span class="meal-time">${m.time}</span>
+        </div>
+        <div class="meal-body">
+          <p class="meal-text">${m.text}</p>
+          ${m.note ? `<p class="meal-note">${m.note}</p>` : ''}
+          <div class="meal-tags">${(m.tags || []).map((t, i) => `<span class="meal-tag ${i % 2 === 0 ? '' : 'green'}">${t}</span>`).join('')}</div>
+        </div>`;
+      grid.appendChild(card);
+    });
+    mealDisplay.appendChild(grid);
+  }
+  renderMeals(days[0]);
+
+  // ── BUILD EXERCISE TAB ─────────────────────────────────────────────────────
+  const exerciseList = document.getElementById('exerciseList');
+  exercises.forEach(e => {
+    const card = document.createElement('div');
+    card.className = 'ex-day-card';
+    card.innerHTML = `
+      <div class="ex-day-header">
+        <div>
+          <div class="ex-day-title">${e.day}</div>
+          <div class="ex-day-sub">${e.type}</div>
+        </div>
+        <span class="ex-badge ${e.badge}">${e.badgeText}</span>
+      </div>
+      <div class="ex-items">
+        ${e.items.map(item => `
+          <div class="ex-item">
+            <span class="ex-item-name">${item.name}</span>
+            <span class="ex-item-dur">${item.dur}</span>
+          </div>`).join('')}
+      </div>`;
+    exerciseList.appendChild(card);
+  });
+
+  // ── BUILD TRACKER TAB ──────────────────────────────────────────────────────
+  const grid = document.getElementById('trackerGrid');
+  const dateEl = document.getElementById('trackerDate');
+  const msgEl = document.getElementById('trackerMessage');
+
+  const today = new Date();
+  dateEl.textContent = 'Today: ' + today.toLocaleDateString('en-PK', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+
+  const storageKey = 'amna_tracker_' + today.toDateString();
+  let checked = JSON.parse(localStorage.getItem(storageKey) || '[]');
+
+  function updateMessage() {
+    const count = checked.length;
+    const total = trackerItems.length;
+    if (count === total) msgEl.textContent = '🌟 Amazing — all habits done today! You are doing brilliantly.';
+    else if (count >= 7) msgEl.textContent = `Great effort — ${count} of ${total} habits done. Keep going!`;
+    else if (count >= 4) msgEl.textContent = `Good progress — ${count} of ${total} habits done today.`;
+    else if (count > 0) msgEl.textContent = `${count} of ${total} done so far today. Every habit counts!`;
+    else msgEl.textContent = '';
+  }
+
+  trackerItems.forEach((item, i) => {
+    const card = document.createElement('div');
+    card.className = 'tracker-card' + (checked.includes(i) ? ' checked' : '');
+    card.innerHTML = `
+      <div class="tracker-card-icon">${item.icon}</div>
+      <div class="tracker-card-label">${item.label}</div>
+      <div class="check-indicator">${checked.includes(i) ? '✓' : ''}</div>`;
+    card.onclick = () => {
+      if (checked.includes(i)) {
+        checked = checked.filter(x => x !== i);
+        card.classList.remove('checked');
+        card.querySelector('.check-indicator').textContent = '';
+      } else {
+        checked.push(i);
+        card.classList.add('checked');
+        card.querySelector('.check-indicator').textContent = '✓';
+      }
+      localStorage.setItem(storageKey, JSON.stringify(checked));
+      updateMessage();
+    };
+    grid.appendChild(card);
+  });
+  updateMessage();
+
+  // ── TAB SWITCHING ──────────────────────────────────────────────────────────
+  function showTab(id, btn) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    btn.classList.add('active');
+  }
+</script>
+</body>
+</html>
